@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jogo do Amor ❤️</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      -webkit-tap-highlight-color:transparent;
+      user-select:none;
+    }
+
+    body{
+      overflow:hidden;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(to top, #87ceeb, #dff6ff);
+    }
+
+    #game{
+      position:relative;
+      width:100vw;
+      height:100vh;
+      overflow:hidden;
+    }
+
+    .rua{
+      position:absolute;
+      bottom:0;
+      width:200%;
+      height:120px;
+      background:#333;
+      animation:andar 1s linear infinite;
+    }
+
+    .faixa{
+      position:absolute;
+      top:50px;
+      left:0;
+      width:200%;
+      height:12px;
+      background:repeating-linear-gradient(
+        to right,
+        #fff 0 45px,
+        transparent 45px 90px
+      );
+      opacity:.9;
+    }
+
+    @keyframes andar{
+      from{transform:translateX(0);}
+      to{transform:translateX(-50%);}
+    }
+
+    #leonardo{
+      position:absolute;
+      bottom:120px;
+      left:40px;
+      width:95px;
+      z-index:5;
+    }
+
+    #megan{
+      position:absolute;
+      bottom:120px;
+      left:110vw;
+      width:55px;
+      z-index:5;
+    }
+
+    #coracao{
+      position:absolute;
+      bottom:210px;
+      left:140vw;
+      width:45px;
+      z-index:6;
+      animation:pulsar .8s infinite alternate;
+    }
+
+    @keyframes pulsar{
+      from{transform:scale(1);}
+      to{transform:scale(1.15);}
+    }
+
+    .pulo{
+      animation:pular .65s ease;
+    }
+
+    @keyframes pular{
+      0%{bottom:120px;}
+      50%{bottom:290px;}
+      100%{bottom:120px;}
+    }
+
+    #hud{
+      position:absolute;
+      top:12px;
+      left:12px;
+      background:rgba(0,0,0,.75);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:12px;
+      font-size:15px;
+      z-index:20;
+    }
+
+    #btn{
+      position:absolute;
+      bottom:30px;
+      right:18px;
+      width:88px;
+      height:88px;
+      border:none;
+      border-radius:50%;
+      background:#ff0066;
+      color:#fff;
+      font-size:18px;
+      font-weight:bold;
+      box-shadow:0 0 18px rgba(255,0,102,.45);
+      z-index:20;
+      cursor:pointer;
+    }
+
+    #btn:active{
+      transform:scale(.96);
+    }
+
+    #msg{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      background:rgba(0,0,0,.82);
+      color:#fff;
+      padding:18px 24px;
+      border-radius:16px;
+      font-size:20px;
+      display:none;
+      z-index:50;
+      text-align:center;
+      min-width:260px;
+    }
+
+    @media (max-width: 768px){
+      #leonardo{
+        width:80px;
+        left:20px;
+      }
+
+      #megan{
+        width:50px;
+      }
+
+      #coracao{
+        width:38px;
+        bottom:200px;
+      }
+
+      .pulo{
+        animation:pularMobile .65s ease;
+      }
+
+      @keyframes pularMobile{
+        0%{bottom:120px;}
+        50%{bottom:250px;}
+        100%{bottom:120px;}
+      }
+
+      #btn{
+        width:82px;
+        height:82px;
+        font-size:16px;
+      }
+
+      #hud{
+        font-size:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="game">
+    <div id="hud">Fase 1</div>
+    <div id="msg"></div>
+
+    <img id="leonardo" src="leonardo.gif" alt="Leonardo">
+    <img id="megan" src="megan.png" alt="Megan">
+    <img id="coracao" src="coracao.png" alt="Coração">
+
+    <div class="rua">
+      <div class="faixa"></div>
+    </div>
+
+    <button id="btn">PULAR</button>
+  </div>
+
+  <script>
+    const leonardo = document.getElementById("leonardo");
+    const megan = document.getElementById("megan");
+    const coracao = document.getElementById("coracao");
+    const hud = document.getElementById("hud");
+    const btn = document.getElementById("btn");
+    const msg = document.getElementById("msg");
+
+    let fase = 1;
+    let velocidade = 6;
+    let bonusVelocidade = 0;
+    let posMegan = window.innerWidth + 200;
+    let posCoracao = window.innerWidth + 500;
+    let jogoFinalizado = false;
+
+    function mostrarMensagem(texto, tempo = 1200){
+      msg.innerHTML = texto;
+      msg.style.display = "block";
+      setTimeout(() => {
+        msg.style.display = "none";
+      }, tempo);
+    }
+
+    function pular(e){
+      if(e) e.preventDefault();
+      if(jogoFinalizado) return;
+      if(leonardo.classList.contains("pulo")) return;
+
+      leonardo.classList.add("pulo");
+      setTimeout(() => {
+        leonardo.classList.remove("pulo");
+      }, 650);
+    }
+
+    document.addEventListener("keydown", (e)=>{
+      if(e.code === "Space" || e.code === "ArrowUp"){
+        pular(e);
+      }
+    });
+
+    document.addEventListener("click", (e)=>{
+      if(e.target !== btn){
+        pular(e);
+      }
+    });
+
+    btn.addEventListener("click", pular);
+    btn.addEventListener("touchstart", pular, { passive:false });
+
+    function reiniciar(){
+      mostrarMensagem("Perdeu 😅");
+      fase = 1;
+      velocidade = 6;
+      bonusVelocidade = 0;
+      hud.innerHTML = "Fase 1";
+      posMegan = window.innerWidth + 200;
+      posCoracao = window.innerWidth + 500;
+    }
+
+    function proximaFase(){
+      fase++;
+
+      if(fase > 10){
+        jogoFinalizado = true;
+        mostrarMensagem("Parabéns vida ❤️", 1500);
+        setTimeout(() => {
+          window.location.href = "coracao.html";
+        }, 1500);
+        return;
+      }
+
+      velocidade = velocidade + 0.45 - bonusVelocidade;
+      velocidade = Math.max(2.5, velocidade);
+      bonusVelocidade = 0;
+
+      hud.innerHTML = "Fase " + fase;
+      posMegan = window.innerWidth + 200;
+      posCoracao = window.innerWidth + 500 + Math.random() * 200;
+      mostrarMensagem("Fase " + fase + " 🔥", 900);
+    }
+
+    function colisao(a, b){
+      return (
+        a.right > b.left &&
+        a.left < b.right &&
+        a.bottom > b.top &&
+        a.top < b.bottom
+      );
+    }
+
+    function loop(){
+      if(jogoFinalizado) return;
+
+      posMegan -= velocidade;
+      posCoracao -= Math.max(2, velocidade - 1.8);
+
+      megan.style.left = posMegan + "px";
+      coracao.style.left = posCoracao + "px";
+
+      const leo = leonardo.getBoundingClientRect();
+      const meg = megan.getBoundingClientRect();
+      const cor = coracao.getBoundingClientRect();
+
+      if(colisao(leo, meg)){
+        reiniciar();
+      }
+
+      if(colisao(leo, cor)){
+        bonusVelocidade += 0.5;
+        bonusVelocidade = Math.min(bonusVelocidade, 2);
+        velocidade = Math.max(2.5, velocidade - 1.8);
+        posCoracao = window.innerWidth + 450 + Math.random() * 300;
+        mostrarMensagem("Coração pego ❤️ Próxima fase mais lenta", 1000);
+      }
+
+      if(posMegan < -150){
+        proximaFase();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+</body>
+</html>

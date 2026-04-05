@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login ❤️</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:radial-gradient(circle at top,#2a2a2a,#111 60%);
+      font-family:Arial,Helvetica,sans-serif;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      color:#fff;
+    }
+    .container{
+      background:#1b1b1b;
+      width:100%;
+      max-width:360px;
+      padding:28px;
+      border-radius:20px;
+      text-align:center;
+      box-shadow:0 0 30px rgba(255,0,102,.18);
+      border:1px solid rgba(255,255,255,.06);
+    }
+    h2{font-size:1.6rem;margin-bottom:16px}
+    .img-log{
+      width:190px;
+      height:190px;
+      object-fit:cover;
+      border-radius:20px;
+      margin:0 auto 18px;
+      display:block;
+      box-shadow:0 0 20px rgba(255,0,100,.45);
+      background:#2a2a2a;
+    }
+    .fallback{
+      width:190px;height:190px;border-radius:20px;margin:0 auto 18px;
+      display:none;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#ff0066,#ff6aa2);font-size:60px;
+      box-shadow:0 0 20px rgba(255,0,100,.45);
+    }
+    input{
+      width:100%;padding:14px;border:none;border-radius:10px;
+      margin-top:10px;font-size:16px;outline:none;
+    }
+    button{
+      width:100%;padding:14px;border:none;border-radius:10px;
+      margin-top:14px;background:#ff0066;color:#fff;
+      font-size:16px;font-weight:bold;cursor:pointer;
+    }
+    .dica{margin-top:12px;font-size:13px;color:#d4d4d4;line-height:1.4}
+    .erro{margin-top:10px;min-height:20px;color:#ff9fbd;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Bem-vinda Flavia Eduarda ❤️</h2>
+
+    <img src="foto.jpg" class="img-log" alt="Foto de entrada" onerror="this.style.display='none';document.getElementById('fallback').style.display='flex'">
+    <div id="fallback" class="fallback">❤️</div>
+
+    <input type="password" id="password" placeholder="Digite a senha" />
+    <button onclick="log()">Entrar</button>
+    <div class="erro" id="erro"></div>
+    <div class="dica">Dica: data de um dos dias mais importantes das nossas vidas?</div>
+  </div>
+
+  <script>
+    function log(){
+      var senha = document.getElementById("password").value.trim();
+      var erro = document.getElementById("erro");
+      if(senha === "1303"){
+        erro.textContent = "";
+        alert("Parabéns vida ❤️");
+        window.location.href = "jogo.html";
+      }else{
+        erro.textContent = "Senha incorreta. Pensa mais um pouco 😅";
+      }
+    }
+
+    document.getElementById('password').addEventListener('keydown', function(e){
+      if(e.key === 'Enter') log();
+    });
+  </script>
+</body>
+</html>
